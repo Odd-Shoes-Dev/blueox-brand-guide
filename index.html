@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blue OX Kampus — Brand Identity System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #0044CC;
+      --blue-dark: #00339A;
+      --blue-light: #3369D6;
+      --blue-pale: #C7D9F7;
+      --orange: #F58220;
+      --orange-dark: #D96B0D;
+      --orange-light: #FFAA5C;
+      --black: #0A0A0A;
+      --ink: #111827;
+      --white: #FFFFFF;
+      --off-white: #F5F7FA;
+      --gray-100: #F0F2F5;
+      --gray-200: #DDE2EA;
+      --gray-400: #9BA5B4;
+      --gray-600: #5A6475;
+      --display: 'Bebas Neue', 'Arial Black', sans-serif;
+      --sans: 'Inter', -apple-system, sans-serif;
+      --mono: 'Space Mono', 'Fira Code', monospace;
+      --transition: .3s cubic-bezier(.4,0,.2,1);
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    ::selection { background: var(--orange); color: var(--white); }
+    body {
+      font-family: var(--sans);
+      color: var(--ink);
+      background: var(--white);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.7;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* ─── COVER ─── */
+    .cover {
+      min-height: 100vh;
+      background: var(--black);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(ellipse 700px 500px at 20% 80%, rgba(0,68,204,.18) 0%, transparent 60%),
+        radial-gradient(ellipse 500px 400px at 80% 20%, rgba(245,130,32,.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .cover__grid-lines {
+      position: absolute;
+      inset: 0;
+      background-image: 
+        linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .cover__label {
+      font-family: var(--mono);
+      font-size: .6rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 3.5rem;
+      position: relative;
+    }
+    .cover__ox-mark {
+      position: relative;
+      margin-bottom: 2.5rem;
+    }
+    .cover__wordmark {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      position: relative;
+      margin-bottom: 2rem;
+    }
+    .cover__blue {
+      font-family: var(--display);
+      font-size: clamp(4rem, 9vw, 8rem);
+      color: var(--blue-light);
+      letter-spacing: .12em;
+      line-height: .9;
+    }
+    .cover__ox {
+      font-family: var(--display);
+      font-size: clamp(5.5rem, 13vw, 12rem);
+      color: var(--white);
+      letter-spacing: .08em;
+      line-height: .85;
+    }
+    .cover__kampus {
+      font-family: var(--mono);
+      font-size: clamp(.7rem, 1.5vw, 1rem);
+      color: var(--orange);
+      letter-spacing: .45em;
+      text-transform: uppercase;
+      margin-top: .6rem;
+    }
+    .cover__tagline {
+      font-family: var(--sans);
+      font-size: .8rem;
+      letter-spacing: .08em;
+      color: rgba(255,255,255,.3);
+      position: relative;
+      max-width: 400px;
+      line-height: 1.8;
+    }
+    .cover__version {
+      position: absolute;
+      bottom: 32px;
+      font-family: var(--mono);
+      font-size: .55rem;
+      color: rgba(255,255,255,.12);
+      letter-spacing: .12em;
+    }
+
+    /* ─── SECTION SYSTEM ─── */
+    .section { padding: 100px 0; }
+    .section--off { background: var(--off-white); }
+    .section--dark { background: var(--ink); color: var(--white); }
+    .section--blue { background: var(--blue); color: var(--white); }
+    .section--orange { background: var(--orange); color: var(--white); }
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-header { margin-bottom: 4rem; }
+    .section-header__label {
+      font-family: var(--mono);
+      font-size: .6rem;
+      font-weight: 700;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: .8rem;
+    }
+    .section--dark .section-header__label { color: var(--orange); }
+    .section--blue .section-header__label { color: rgba(255,255,255,.5); }
+    .section-header__title {
+      font-family: var(--display);
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      letter-spacing: .06em;
+      margin-bottom: .5rem;
+      line-height: 1;
+    }
+    .section-header__desc {
+      color: var(--gray-600);
+      font-size: .9rem;
+      max-width: 520px;
+      line-height: 1.7;
+    }
+    .section--dark .section-header__desc { color: rgba(255,255,255,.4); }
+    .section--blue .section-header__desc { color: rgba(255,255,255,.6); }
+
+    /* ─── LOGO CARDS ─── */
+    .logo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .logo-grid--3 { grid-template-columns: repeat(3, 1fr); }
+    .logo-grid--4 { grid-template-columns: repeat(4, 1fr); }
+    .logo-card {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 50px 30px;
+      min-height: 220px;
+      position: relative;
+    }
+    .logo-card--white { background: var(--white); border: 1px solid var(--gray-200); }
+    .logo-card--off { background: var(--off-white); border: 1px solid var(--gray-200); }
+    .logo-card--dark { background: var(--black); }
+    .logo-card--blue { background: var(--blue); }
+    .logo-card--orange { background: var(--orange); }
+    .logo-card--ink { background: var(--ink); }
+    .logo-card__label {
+      position: absolute;
+      top: 12px; left: 14px;
+      font-family: var(--mono);
+      font-size: .55rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      opacity: .3;
+    }
+    .logo-card--dark .logo-card__label,
+    .logo-card--blue .logo-card__label,
+    .logo-card--orange .logo-card__label,
+    .logo-card--ink .logo-card__label { color: #fff; }
+
+    /* ─── WORDMARK COMPONENT ─── */
+    .wm {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1;
+      user-select: none;
+    }
+    .wm--center { align-items: center; }
+    .wm__blue { font-family: var(--display); letter-spacing: .12em; }
+    .wm__ox { font-family: var(--display); letter-spacing: .08em; }
+    .wm__kampus { font-family: var(--mono); letter-spacing: .3em; text-transform: uppercase; }
+
+    /* Sizes */
+    .wm--lg .wm__blue { font-size: 1.8rem; }
+    .wm--lg .wm__ox { font-size: 3.6rem; }
+    .wm--lg .wm__kampus { font-size: .65rem; margin-top: .2rem; }
+    .wm--md .wm__blue { font-size: 1.1rem; }
+    .wm--md .wm__ox { font-size: 2.2rem; }
+    .wm--md .wm__kampus { font-size: .5rem; margin-top: .15rem; }
+    .wm--sm .wm__blue { font-size: .75rem; }
+    .wm--sm .wm__ox { font-size: 1.5rem; }
+    .wm--sm .wm__kampus { font-size: .38rem; margin-top: .1rem; }
+
+    /* Horizontal lockup */
+    .wm-h {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      user-select: none;
+    }
+    .wm-h__text { display: flex; flex-direction: column; line-height: 1; }
+    .wm-h__blue { font-family: var(--display); letter-spacing: .12em; }
+    .wm-h__ox { font-family: var(--display); letter-spacing: .08em; }
+    .wm-h__kampus { font-family: var(--mono); letter-spacing: .28em; text-transform: uppercase; }
+    .wm-h--lg .wm-h__blue { font-size: 1rem; }
+    .wm-h--lg .wm-h__ox { font-size: 2.2rem; }
+    .wm-h--lg .wm-h__kampus { font-size: .45rem; }
+    .wm-h--md .wm-h__blue { font-size: .7rem; }
+    .wm-h--md .wm-h__ox { font-size: 1.5rem; }
+    .wm-h--md .wm-h__kampus { font-size: .35rem; }
+
+    /* ─── COLOR SYSTEM ─── */
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 1.5rem;
+    }
+    .color-swatch {
+      aspect-ratio: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.2rem;
+    }
+    .color-swatch__name {
+      font-family: var(--display);
+      font-size: 1.1rem;
+      letter-spacing: .06em;
+      margin-bottom: .2rem;
+    }
+    .color-swatch__hex {
+      font-family: var(--mono);
+      font-size: .65rem;
+      opacity: .65;
+    }
+
+    /* ─── TYPOGRAPHY ─── */
+    .type-specimen {
+      margin-bottom: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .type-specimen:last-child { border-bottom: none; }
+    .type-specimen__label {
+      font-family: var(--mono);
+      font-size: .58rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 1rem;
+    }
+    .type-specimen__sample { margin-bottom: 1rem; }
+    .type-specimen__meta {
+      font-family: var(--mono);
+      font-size: .65rem;
+      color: var(--gray-400);
+    }
+
+    /* ─── USAGE GUIDELINES ─── */
+    .usage-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+    .usage-card {
+      padding: 2.5rem;
+      border: 1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.03);
+    }
+    .usage-card__title {
+      font-family: var(--display);
+      font-size: 1.3rem;
+      letter-spacing: .06em;
+      margin-bottom: .8rem;
+      color: var(--white);
+    }
+    .usage-card p { font-size: .88rem; color: rgba(255,255,255,.45); line-height: 1.7; }
+    .usage-card--do { border-left: 3px solid #22D473; }
+    .usage-card--dont { border-left: 3px solid #FF4D4D; }
+    .usage-card__badge {
+      font-family: var(--mono);
+      font-size: .58rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+    .usage-card__badge--do { color: #22D473; }
+    .usage-card__badge--dont { color: #FF4D4D; }
+
+    /* ─── ICON MARK ─── */
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1rem;
+    }
+    .icon-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 20px;
+      gap: 1rem;
+      min-height: 160px;
+    }
+    .icon-card__label {
+      font-family: var(--mono);
+      font-size: .52rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      opacity: .4;
+    }
+
+    /* ─── SCALE BAR ─── */
+    .scale-strip {
+      display: flex;
+      align-items: flex-end;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .logo-grid, .logo-grid--3, .logo-grid--4, .usage-grid { grid-template-columns: 1fr 1fr; }
+      .icon-grid { grid-template-columns: repeat(3, 1fr); }
+      .section { padding: 60px 0; }
+    }
+    @media (max-width: 480px) {
+      .logo-grid, .logo-grid--3, .logo-grid--4, .usage-grid { grid-template-columns: 1fr; }
+      .icon-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════ -->
+<!-- COVER -->
+<!-- ════════════════════════════════════════════════════ -->
+<section class="cover">
+  <div class="cover__grid-lines"></div>
+  <div class="cover__label">Brand Identity System · v1.0</div>
+
+  <!-- SVG Ox Mark - reconstructed from logo -->
+  <div class="cover__ox-mark">
+    <img src="logo.png" width="160" height="160" style="display:block;margin:0 auto 2rem;">
+  </div>
+
+  <div class="cover__wordmark">
+    <div class="cover__blue">BLUE</div>
+    <div class="cover__ox">OX</div>
+    <div class="cover__kampus">Kampus</div>
+  </div>
+
+  <div class="cover__tagline">
+    Uganda's first AI &amp; VR innovation campus.<br>
+    Train. Build. Ship. Repeat.
+  </div>
+
+  <div class="cover__version">Brand Identity System · 2026 · blueoxkampus.com</div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════ -->
+<!-- 01 · LOGO VARIATIONS — DARK BACKGROUNDS -->
+<!-- ════════════════════════════════════════════════════ -->
+<section class="section section--dark">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-header__label">01 · Logo System</div>
+      <div class="section-header__title">Dark Backgrounds</div>
+      <div class="section-header__desc">Primary usage — the brand lives most confidently on dark surfaces.</div>
+    </div>
+
+    <div class="logo-grid" style="margin-bottom:1.5rem;">
+      <!-- Stacked on black -->
+      <div class="logo-card logo-card--dark">
+        <div class="logo-card__label">Black · Primary</div>
+        <div class="wm wm--center wm--lg">
+          <span class="wm__blue" style="color:#3369D6;">BLUE</span>
+          <span class="wm__ox" style="color:#fff;">OX</span>
+          <span class="wm__kampus" style="color:#F58220;">Kampus</span>
+        </div>
+      </div>
+      <!-- Horizontal on ink -->
+      <div class="logo-card logo-card--ink" style="gap:1.5rem;">
+        <div class="logo-card__label">Ink · Horizontal</div>
+        <div class="wm-h wm-h--lg">
+          <img src="logo.png" width="64" height="64" style="display:block;">
+          <div class="wm-h__text">
+            <span class="wm-h__blue" style="color:#3369D6;">BLUE</span>
+            <span class="wm-h__ox" style="color:#fff;">OX</span>
+            <span class="wm-h__kampus" style="color:#F58220;">Kampus</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="logo-grid logo-grid--3">
+      <!-- Blue bg -->
+      <div class="logo-card logo-card--blue">
+        <div class="logo-card__label" style="color:rgba(255,255,255,.4);">Blue · Mono White</div>
+        <div class="wm wm--center wm--md">
+          <span class="wm__blue" style="color:rgba(255,255,255,.55);">BLUE</span>
+          <span class="wm__ox" style="color:#fff;">OX</span>
+          <span class="wm__kampus" style="color:#FFAA5C;">Kampus</span>
+        </div>
+      </div>
+      <!-- Orange bg -->
+      <div class="logo-card logo-card--orange">
+        <div class="logo-card__label" style="color:rgba(255,255,255,.4);">Orange · Reversed</div>
+        <div class="wm wm--center wm--md">
+          <span class="wm__blue" style="color:#0044CC;">BLUE</span>
+          <span class="wm__ox" style="color:#fff;">OX</span>
+          <span class="wm__kampus" style="color:#0044CC;">Kampus</span>
+        </div>
+      </div>
+      <!-- Mark only -->
+      <div class="logo-card logo-card--dark">
+        <div class="logo-card__label">Mark Only · Dark</div>
+        <img src="logo.png" width="90" height="90" style="display:block;">
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════ -->
+<!-- 02 · LOGO VARIATIONS — LIGHT BACKGROUNDS -->
+<!-- ════════════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-header__label">02 · Logo System</div>
+      <div class="section-header__title">Light Backgrounds</div>
+      <div class="section-header__desc">Secondary usage — clean and crisp on white and off-white surfaces.</div>
+    </div>
+
+    <div class="logo-grid" style="margin-bottom:1.5rem;">
+      <!-- White bg stacked -->
+      <div class="logo-card logo-card--white">
+        <div class="logo-card__label">White · Stacked</div>
+        <div class="wm wm--center wm--lg">
+          <span class="wm__blue" style="color:#0044CC;">BLUE</span>
+          <span class="wm__ox" style="color:#0A0A0A;">OX</span>
+          <span class="wm__kampus" style="color:#F58220;">Kampus</span>
+        </div>
+      </div>
+      <!-- White horizontal -->
+      <div class="logo-card logo-card--white">
+        <div class="logo-card__label">White · Horizontal</div>
+        <div class="wm-h wm-h--lg">
+          <img src="logo.png" width="60" height="60" style="display:block;">
+          <div class="wm-h__text">
+            <span class="wm-h__blue" style="color:#0044CC;">BLUE</span>
+            <span class="wm-h__ox" style="color:#0A0A0A;">OX</span>
+            <span class="wm-h__kampus" style="color:#F58220;">Kampus</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="logo-grid logo-grid--3">
+      <!-- Off-white -->
+      <div class="logo-card logo-card--off">
+        <div class="logo-card__label">Off-White</div>
+        <div class="wm wm--center wm--md">
+          <span class="wm__blue" style="color:#0044CC;">BLUE</span>
+          <span class="wm__ox" style="color:#0A0A0A;">OX</span>
+          <span class="wm__kampus" style="color:#F58220;">Kampus</span>
+        </div>
+      </div>
+      <!-- Single color blue -->
+      <div class="logo-card logo-card--white">
+        <div class="logo-card__label">Single Color · Blue</div>
+        <div class="wm wm--center wm--md">
+          <span class="wm__blue" style="color:#0044CC;">BLUE</span>
+          <span class="wm__ox" style="color:#0044CC;">OX</span>
+          <span class="wm__kampus" style="color:#0044CC;">Kampus</span>
+        </div>
+      </div>
+      <!-- Mark on white -->
+      <div class="logo-card logo-card--white">
+        <div class="logo-card__label">Mark Only · Light</div>
+        <img src="logo.png" width="90" height="90" style="display:block;">
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════ -->
+<!-- 03 · MARK ICON — SIZE SCALE -->
+<!-- ════════════════════════════════════════════════════ -->
+<section class="section section--off">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-header__label">03 · Icon Mark</div>
+      <div class="section-header__title">Size Scale</div>
+      <div class="section-header__desc">The ox mark works at every scale. Below 24px, use the simplified flat version.</div>
+    </div>
+
+    <div class="icon-grid">
+      <!-- 128px -->
+      <div class="icon-card logo-card--white" style="border:1px solid var(--gray-200);">
+        <img src="logo.png" width="128" height="128" style="display:block;">
+        <div class="icon-card__label">128px</div>
+      </div>
+      <!-- 80px -->
+      <div class="icon-card logo-card--dark">
+        <img src="logo.png" width="80" height="80" style="display:block;">
+        <div class="icon-card__label" style="color:rgba(255,255,255,.4);">80px</div>
+      </div>
+      <!-- 48px -->
+      <div class="icon-card" style="background:#0044CC;">
+        <img src="logo.png" width="48" height="48" style="display:block;">
+        <div class="icon-card__label" style="color:rgba(255,255,255,.4);">48px</div>
+      </div>
+      <!-- 32px -->
+      <div class="icon-card logo-card--white" style="border:1px solid var(--gray-200);">
+        <img src="logo.png" width="32" height="32" style="display:block;">
+        <div class="icon-card__label">32px</div>
+      </div>
+      <!-- 20px Simplified -->
+      <div class="icon-card logo-card--dark">
+        <!-- Simplified at small scale -->
+        <img src="logo.png" width="20" height="20" style="display:block;">
+        <div class="icon-card__label" style="color:rgba(255,255,255,.4);">20px · Flat</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════ -->
+<!-- 04 · COLOR SYSTEM -->
+<!-- ════════════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-header__label">04 · Colour Palette</div>
+      <div class="section-header__title">The System</div>
+      <div class="section-header__desc">Two primaries. One contrast system. The full palette never needs more.</div>
+    </div>
+    <div class="color-grid">
+      <div class="color-swatch" style="background:#0044CC;color:#fff;">
+        <div class="color-swatch__name">Ox Blue</div>
+        <div class="color-swatch__hex">#0044CC · Primary</div>
+      </div>
+      <div class="color-swatch" style="background:#00339A;color:#fff;">
+        <div class="color-swatch__name">Blue Dark</div>
+        <div class="color-swatch__hex">#00339A · Depth</div>
+      </div>
+      <div class="color-swatch" style="background:#3369D6;color:#fff;">
+        <div class="color-swatch__name">Blue Light</div>
+        <div class="color-swatch__hex">#3369D6 · Accent</div>
+      </div>
+      <div class="color-swatch" style="background:#F58220;color:#fff;">
+        <div class="color-swatch__name">Kampus Orange</div>
+        <div class="color-swatch__hex">#F58220 · Primary</div>
+      </div>
+      <div class="color-swatch" style="background:#D96B0D;color:#fff;">
+        <div class="color-swatch__name">Orange Dark</div>
+        <div class="color-swatch__hex">#D96B0D · Hover</div>
+      </div>
+      <div class="color-swatch" style="background:#FFAA5C;color:#111827;">
+        <div class="color-swatch__name">Orange Light</div>
+        <div class="color-swatch__hex">#FFAA5C · Highlight</div>
+      </div>
+      <div class="color-swatch" style="background:#0A0A0A;color:#fff;">
+        <div class="color-swatch__name">Black</div>
+        <div class="color-swatch__hex">#0A0A0A · Backgrounds</div>
+      </div>
+      <div class="color-swatch" style="background:#111827;color:#fff;">
+        <div class="color-swatch__name">Ink</div>
+        <div class="color-swatch__hex">#111827 · Body Text</div>
+      </div>
+      <div class="color-swatch" style="background:#F5F7FA;color:#111827;border:1px solid #DDE2EA;">
+        <div class="color-swatch__name">Off-White</div>
+        <div class="color-swatch__hex">#F5F7FA · Light BG</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════ -->
+<!-- 05 · TYPOGRAPHY -->
+<!-- ════════════════════════════════════════════════════ -->
+<section class="section section--off">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-header__label">05 · Typography</div>
+      <div class="section-header__title">Three Voices</div>
+      <div class="section-header__desc">Each typeface has a single job. No substitutions.</div>
+    </div>
+
+    <!-- Bebas Neue -->
+    <div class="type-specimen">
+      <div class="type-specimen__label">Display — Bebas Neue</div>
+      <div class="type-specimen__sample">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,7vw,6rem);color:#0044CC;letter-spacing:.08em;line-height:1;">
+          BUILD WHAT MATTERS.
+        </div>
+      </div>
+      <div class="type-specimen__meta">Headlines, hero sections, section titles, wordmark. All caps only. Never lowercase. Letter-spacing: 0.06em–0.12em. The brand's loudest voice.</div>
+    </div>
+
+    <!-- Inter -->
+    <div class="type-specimen">
+      <div class="type-specimen__label">Body — Inter</div>
+      <div class="type-specimen__sample">
+        <div style="font-family:'Inter',sans-serif;font-size:1.05rem;color:#5A6475;max-width:620px;line-height:1.85;">
+          Blue OX Kampus trains developers, designers, and builders to ship real products for real clients — with Christian values, African energy, and global standards. We don't just train. We graduate builders.
+        </div>
+      </div>
+      <div class="type-specimen__meta">Paragraphs, UI copy, navigation, button labels, captions. Weights: 300 Light, 400 Regular, 500 Medium, 600 SemiBold, 700 Bold.</div>
+    </div>
+
+    <!-- Space Mono -->
+    <div class="type-specimen">
+      <div class="type-specimen__label">Utility — Space Mono</div>
+      <div class="type-specimen__sample">
+        <div style="font-family:'Space Mono',monospace;font-size:.9rem;color:#9BA5B4;line-height:1.9;">
+          01 · COLOUR PALETTE<br>
+          <span style="opacity:.5;">→ blueoxkampus.com · Mbarara, Uganda · Est. 2023</span>
+        </div>
+      </div>
+      <div class="type-specimen__meta">Section labels, hex codes, metadata, breadcrumbs, dates, technical details. Creates mechanical contrast against Bebas Neue's weight. Weights: 400, 700.</div>
+    </div>
+
+    <!-- Type Scale -->
+    <div style="padding: 2.5rem; background: white; border: 1px solid var(--gray-200);">
+      <div style="font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:#F58220;margin-bottom:1.5rem;">Type Scale</div>
+      <div style="display:flex;flex-direction:column;gap:.8rem;">
+        <div style="display:flex;align-items:baseline;gap:1.5rem;border-bottom:1px solid #f0f2f5;padding-bottom:.8rem;">
+          <div style="font-family:'Space Mono',monospace;font-size:.6rem;color:#9BA5B4;width:100px;flex-shrink:0;">Hero · 96px</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,5vw,4.5rem);color:#0A0A0A;letter-spacing:.08em;line-height:1;">BLUE OX</div>
+        </div>
+        <div style="display:flex;align-items:baseline;gap:1.5rem;border-bottom:1px solid #f0f2f5;padding-bottom:.8rem;">
+          <div style="font-family:'Space Mono',monospace;font-size:.6rem;color:#9BA5B4;width:100px;flex-shrink:0;">H1 · 56px</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(1.6rem,3.5vw,3rem);color:#0A0A0A;letter-spacing:.06em;line-height:1;">Train. Build. Ship.</div>
+        </div>
+        <div style="display:flex;align-items:baseline;gap:1.5rem;border-bottom:1px solid #f0f2f5;padding-bottom:.8rem;">
+          <div style="font-family:'Space Mono',monospace;font-size:.6rem;color:#9BA5B4;width:100px;flex-shrink:0;">H2 · 36px</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(1.2rem,2.5vw,2rem);color:#0A0A0A;letter-spacing:.06em;">Our Programmes</div>
+        </div>
+        <div style="display:flex;align-items:baseline;gap:1.5rem;border-bottom:1px solid #f0f2f5;padding-bottom:.8rem;">
+          <div style="font-family:'Space Mono',monospace;font-size:.6rem;color:#9BA5B4;width:100px;flex-shrink:0;">Body · 16px</div>
+          <div style="font-family:'Inter',sans-serif;font-size:1rem;color:#5A6475;line-height:1.7;">Uganda's first AI & VR innovation campus — Mbarara, Uganda.</div>
+        </div>
+        <div style="display:flex;align-items:baseline;gap:1.5rem;">
+          <div style="font-family:'Space Mono',monospace;font-size:.6rem;color:#9BA5B4;width:100px;flex-shrink:0;">Label · 11px</div>
+          <div style="font-family:'Space Mono',monospace;font-size:.65rem;color:#9BA5B4;letter-spacing:.25em;text-transform:uppercase;">03 · Icon Mark · Mbarara Uganda</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════ -->
+<!-- 06 · COLOUR IN USE -->
+<!-- ════════════════════════════════════════════════════ -->
+<section class="section section--dark">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-header__label">06 · Colour in Use</div>
+      <div class="section-header__title">Combinations</div>
+      <div class="section-header__desc">Every approved colour pairing — and how they rank for legibility.</div>
+    </div>
+
+    <div class="logo-grid logo-grid--4" style="gap:1rem;">
+      <div style="background:#0044CC;padding:1.5rem;display:flex;flex-direction:column;gap:.5rem;min-height:140px;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:#fff;letter-spacing:.08em;">Blue</div>
+        <div style="font-family:'Inter',sans-serif;font-size:.8rem;color:rgba(255,255,255,.7);">White text on Blue</div>
+        <div style="font-family:'Space Mono',monospace;font-size:.55rem;color:#FFAA5C;margin-top:auto;letter-spacing:.12em;">PRIMARY ✓</div>
+      </div>
+      <div style="background:#F58220;padding:1.5rem;display:flex;flex-direction:column;gap:.5rem;min-height:140px;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:#fff;letter-spacing:.08em;">Orange</div>
+        <div style="font-family:'Inter',sans-serif;font-size:.8rem;color:rgba(255,255,255,.8);">White text on Orange</div>
+        <div style="font-family:'Space Mono',monospace;font-size:.55rem;color:#0A0A0A;margin-top:auto;letter-spacing:.12em;">PRIMARY ✓</div>
+      </div>
+      <div style="background:#0A0A0A;padding:1.5rem;display:flex;flex-direction:column;gap:.5rem;min-height:140px;border:1px solid #222;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:#F58220;letter-spacing:.08em;">Orange</div>
+        <div style="font-family:'Inter',sans-serif;font-size:.8rem;color:rgba(255,255,255,.6);">Orange + White on Black</div>
+        <div style="font-family:'Space Mono',monospace;font-size:.55rem;color:#3369D6;margin-top:auto;letter-spacing:.12em;">HERO ✓</div>
+      </div>
+      <div style="background:#fff;padding:1.5rem;display:flex;flex-direction:column;gap:.5rem;min-height:140px;border:1px solid #dde2ea;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:#0044CC;letter-spacing:.08em;">Blue</div>
+        <div style="font-family:'Inter',sans-serif;font-size:.8rem;color:#5A6475;">Blue headline on White</div>
+        <div style="font-family:'Space Mono',monospace;font-size:.55rem;color:#F58220;margin-top:auto;letter-spacing:.12em;">LIGHT ✓</div>
+      </div>
+    </div>
+
+    <!-- Gradient strip -->
+    <div style="margin-top:2rem;height:8px;background:linear-gradient(90deg,#0044CC 0%,#3369D6 35%,#F58220 65%,#FFAA5C 100%);"></div>
+    <div style="display:flex;justify-content:space-between;margin-top:.5rem;">
+      <span style="font-family:'Space Mono',monospace;font-size:.55rem;color:rgba(255,255,255,.3);letter-spacing:.1em;">#0044CC</span>
+      <span style="font-family:'Space Mono',monospace;font-size:.55rem;color:rgba(255,255,255,.3);letter-spacing:.1em;">Blue → Orange Gradient</span>
+      <span style="font-family:'Space Mono',monospace;font-size:.55rem;color:rgba(255,255,255,.3);letter-spacing:.1em;">#FFAA5C</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════ -->
+<!-- 07 · USAGE GUIDELINES -->
+<!-- ════════════════════════════════════════════════════ -->
+<section class="section section--dark" style="padding-top:0;">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-header__label">07 · Usage Guidelines</div>
+      <div class="section-header__title">Do's &amp; Don'ts</div>
+    </div>
+
+    <div class="usage-grid">
+      <div class="usage-card usage-card--do">
+        <div class="usage-card__badge usage-card__badge--do">✓ Do</div>
+        <div class="usage-card__title">Use Bebas Neue all-caps</div>
+        <p>The display font is always set in full uppercase — it's what gives the brand its strength. Sentence-case or mixed-case Bebas breaks the system. Every headline, every time: ALL CAPS.</p>
+      </div>
+      <div class="usage-card usage-card--dont">
+        <div class="usage-card__badge usage-card__badge--dont">✗ Don't</div>
+        <div class="usage-card__title">Lowercase Bebas Neue</div>
+        <p>Bebas Neue was designed for caps. Using it in lowercase or title case makes it look like a different brand entirely. The weight of the letterforms only works at full uppercase.</p>
+      </div>
+      <div class="usage-card usage-card--do">
+        <div class="usage-card__badge usage-card__badge--do">✓ Do</div>
+        <div class="usage-card__title">Keep the orange circle</div>
+        <p>The ox mark lives inside an orange circle. This is the container — never crop the head out of the circle, never change the circle to blue. The orange field IS the brand shape.</p>
+      </div>
+      <div class="usage-card usage-card--dont">
+        <div class="usage-card__badge usage-card__badge--dont">✗ Don't</div>
+        <div class="usage-card__title">Swap the mark colours</div>
+        <p>The ox is always blue (#0044CC) on the orange circle. Never invert this — an orange ox on a blue circle reverses the hierarchy and reads as a different mark entirely.</p>
+      </div>
+      <div class="usage-card usage-card--do">
+        <div class="usage-card__badge usage-card__badge--do">✓ Do</div>
+        <div class="usage-card__title">Clear space rule</div>
+        <p>Maintain minimum clear space equal to the radius of the ox mark on all sides. On tight layouts, use the wordmark alone or the mark alone — never squeeze both together.</p>
+      </div>
+      <div class="usage-card usage-card--dont">
+        <div class="usage-card__badge usage-card__badge--dont">✗ Don't</div>
+        <div class="usage-card__title">Add effects to the mark</div>
+        <p>No drop shadows, glows, gradients, 3D bevels, or strokes added to the ox mark. The blue-on-orange contrast is the effect. Decoration weakens what boldness already achieves.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════ -->
+<!-- FOOTER -->
+<!-- ════════════════════════════════════════════════════ -->
+<section style="background:#0A0A0A;padding:4rem 0;text-align:center;border-top:1px solid #1a1a1a;">
+  <div class="container">
+    <img src="logo.png" width="52" height="52" style="display:block;margin:0 auto 1.5rem;">
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:.15em;color:#fff;margin-bottom:.3rem;">BLUE OX KAMPUS</div>
+    <p style="font-family:'Space Mono',monospace;font-size:.58rem;color:rgba(255,255,255,.12);letter-spacing:.15em;">Brand Identity System v1.0 · 2026 · Mbarara, Uganda · blueoxkampus.com</p>
+  </div>
+</section>
+
+</body>
+</html>
